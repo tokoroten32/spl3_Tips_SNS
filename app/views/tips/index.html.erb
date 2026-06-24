@@ -1,0 +1,12 @@
+<div class="tips-index-container">
+    <div class="main">
+        <h1>投稿一覧</h1>
+        <% @tips.each do |tip| %>
+            <div class="tips-index-item">
+                <div class="title"><%= link_to(tip.title, "/tips/#{tip.id}") %></div>
+                <div class="content"><%= link_to(tip.content, "/tips/#{tip.id}") %></div>
+            </div>
+        <%end%>
+    </div>
+
+<div>

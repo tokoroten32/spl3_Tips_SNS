@@ -1,0 +1,13 @@
+<div class="form-container">
+    <div class="main">
+        <div class="new-item-form">
+            <%= form_tag("/tips/#{@tip.id}/update") do %>
+                <p>タイトル</p>
+                <input name="title" value="<%= @tip.title %>">
+                <p>内容</p>
+                <textarea name="content"><%= @tip.content %></textarea>
+                <input type="submit" value="編集" class="btn">
+            <% end %>
+        </div>
+    </div>
+</div>

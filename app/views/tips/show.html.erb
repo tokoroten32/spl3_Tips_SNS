@@ -1,0 +1,13 @@
+<div class="tips-show-container">
+    <div class="main">
+        <div class="tips-show-item">
+            <div class="title"><%= @tip.title %></div>
+            <div class="content"><%= @tip.content %></div>
+
+            <div class="menus">
+                <%= link_to("編集", "/tips/#{@tip.id}/edit") %>
+                <%= link_to("削除", "/tips/#{@tip.id}/destroy", data: {turbo_method: "post"}) %>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,117 @@
+/*index====================*/
+
+.main {
+    padding: 0 8%; 
+    
+    text-align: center;
+    top: 0;
+    width: 100%;
+    
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;   
+    justify-content: center;  
+    align-items: center;
+
+    background-image: url("./background.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+    margin: 0;
+
+    box-sizing: border-box;
+}
+
+.tips-index-item {
+    color: #060f4a;
+    width: 60%;
+    padding: 15px 25px;
+    background-color: white;
+    overflow: hidden;
+    box-shadow: 0 2px 6px darken($color: white, $amount: 20%);
+    
+    margin: 0 auto; 
+
+    .title {
+        font-size: 16px;
+        padding: 0 0 6px 0;
+    }
+
+    .content {
+        font-size: 14px;
+    }
+}
+
+/*show======================*/
+
+.tips-show-item {
+    color: #060f4a;
+    width: 60%;
+    padding: 15px 25px;
+    background-color: white;
+    overflow: hidden;
+    box-shadow: 0 2px 6px darken($color: white, $amount: 20%);
+    
+    margin: 0 auto;
+    transform: translateY(-70px);
+    
+    .title {
+        font-size: 16px;
+        padding: 0 0 6px 0;
+    }
+
+    .content {
+        font-size: 14px;
+    }
+
+    .menus{
+        display: inline;
+        float: right;
+        margin-right: 16px;
+        color: lighten($color: #060f4a, $amount: 50%);
+    }
+}
+
+
+
+/*new=============================*/
+$color-main: #060f4a;
+$color-border: #dcdcdc;
+$color-placeholder: #aaa;
+$radius-main: 6px;
+
+.form-container {
+    input[type="text"],
+    textarea {
+        width: 100%;
+        margin-bottom: 20px;
+        padding: 12px 16px;
+        border: 1px solid $color-border;
+        border-radius: $radius-main;
+        background-color: transparent;
+        font-size: 16px;
+        box-sizing: border-box;
+        
+        transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+
+        &::placeholder {
+            color: $color-placeholder;
+            font-size: 14px;
+        }
+
+        &:focus {
+            border-color: $color-main;
+            box-shadow: 0 0 0 3px rgba($color-main, 0.15); 
+            background-color: #ffffff;
+            outline: none;
+        }
+    }
+
+    textarea {
+        height: 240px;
+        resize: vertical;    
+    }
+}
+
