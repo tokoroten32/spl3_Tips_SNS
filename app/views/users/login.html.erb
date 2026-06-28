@@ -1,0 +1,22 @@
+<div class="container">
+    <div class="login-container">
+        <div class="error">
+            <% @user.errors.full_messages.each do |message| %>
+                <ul>
+                    <li> <%= message %> </li>
+                </ul>
+            <%end%>
+        </div>
+        <div class="login-form">
+            <%= form_tag("/login") do %>
+                <p>email</p>
+                <input type="email" name="email">
+
+                <p>password</p>
+                <input type="password" name="password">
+
+                <input type="submit" value="ログイン">
+            <%end%>
+        </div>
+    </div>
+</div>

@@ -11,6 +11,12 @@ module Spl3Tips
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 8.1
 
+    # --- ここから追加 ---
+    config.i18n.default_locale = :ja
+    # 複数の辞書ファイル（モデル専用など）を読み込むための設定
+    config.i18n.load_path += Dir[Rails.root.join('config', 'locales', '**', '*.{rb,yml}').to_s]
+    # --- ここまで追加 ---
+
     # Please, add to the `ignore` list any other `lib` subdirectories that do
     # not contain `.rb` files, or that should not be reloaded or eager loaded.
     # Common ones are `templates`, `generators`, or `middleware`, for example.
@@ -24,4 +30,6 @@ module Spl3Tips
     # config.time_zone = "Central Time (US & Canada)"
     # config.eager_load_paths << Rails.root.join("extras")
   end
+
+  
 end

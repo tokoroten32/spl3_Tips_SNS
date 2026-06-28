@@ -1,4 +1,5 @@
 class TipsController < ApplicationController
+
   def index
     @tips = Tip.all.order(created_at: :desc)
   end
@@ -13,8 +14,12 @@ class TipsController < ApplicationController
 
   def create
     @tip=Tip.new(title: params[:title], content: params[:content])
-    @tip.save
-    redirect_to("/tips/index")
+    if @tip.save
+      flash[:notice] = "投稿が完了しました"
+      redirect_to("/tips/index")
+    else
+      render("tips/new", status: :unprocessable_entity)
+    end
   end
 
   def edit
@@ -25,8 +30,12 @@ class TipsController < ApplicationController
     @tip = Tip.find_by(id: params[:id])
     @tip.title = params[:title]
     @tip.content = params[:content]
-    @tip.save
-    redirect_to("/tips/index")
+    if @tip.save
+      flash[:notice] = "編集が完了しました"
+      redirect_to("/tips/index")
+    else
+      render("tips/edit", status: :unprocessable_entity)
+    end
   end
 
   def destroy

@@ -1,12 +1,21 @@
-<div class="form-container">
-    <div class="main">
+<div class="container">
+    <div class="tips-edit-container">
+        <div class="error">
+            <% @tip.errors.full_messages.each do |message| %>
+                <ul>
+                    <li><%= message %></li>
+                </ul>
+            <%end%>
+        </div>
         <div class="new-item-form">
-            <%= form_tag("/tips/create") do %>
+            <%= form_tag("/tips/#{@tip.id}/create") do %>
                 <p>タイトル</p>
                 <input name="title">
-                <p>内容</p>
-                <textarea name="content"></textarea>
-                <input type="submit" value="投稿" class="btn">
+                    <p>内容</p>
+                <div class="form-row">
+                    <textarea name="content"></textarea>
+                    <input type="submit" value="投稿" class="btn">
+                </div>
             <% end %>
         </div>
     </div>

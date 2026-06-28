@@ -13,6 +13,7 @@
  @import "top";
  @import "about";
  @import "tips";
+ @import "users";
 
 /*font settings*/
 @font-face {
@@ -35,14 +36,6 @@ body {
   font-size: 36px;
   font-family: 'DelaSukoGothicOne-R';
   text-align: center;
-
-  width: 200px;
-  height: 180px;
-
-  background-image: url(./btn-purple);
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
 
   background-color: transparent;
   border: none;
@@ -143,4 +136,24 @@ header {
     }
 }
 
+/*flash=========================*/
+.flash {
+  margin-top: 64px; 
+  z-index: 10000;
+  
+  background-color: #ff9900;
+  color: white;
+  text-align: center;
+  padding: 10px;
+}
 
+.container {
+  margin-top: 64px;
+
+  min-height: 100vh;
+  background-image: url("./background.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+}

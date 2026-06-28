@@ -1,0 +1,9 @@
+# config/locales/model_ja.yml
+ja:
+  activerecord:
+    models:
+      tip: "Tips"
+    attributes:
+      tip:
+        title: "タイトル"
+        content: "内容"

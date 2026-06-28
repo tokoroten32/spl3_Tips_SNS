@@ -1,0 +1,53 @@
+class UsersController < ApplicationController
+  def index
+    @users = User.all.order(created_at: :asc)
+  end
+
+  def show
+    @user = User.find_by(id: params[:id])
+  end
+
+  def new
+    @user = User.new
+  end
+
+  def create
+    @user = User.new(
+      name: params[:name], 
+      email: params[:email],
+      image_name: "default_user.jpg"
+    )
+    if @user.save
+      flash[:notice] = "ユーザ登録が完了しました"
+      redirect_to("/users/index")
+    else
+      render("users/new", status: :unprocessable_entity)
+    end
+  end
+
+  def edit
+    @user = User.find_by(id: params[:id])
+  end
+
+  def update
+    @user = User.find_by(id: params[:id])
+    @user.name = params[:name]
+    @user.email = params[:email]
+    if params[:image]
+      @user.image_name = "#{@user.id}.jpg"
+      image = params[:image]
+      File.binwrite("public/user_images/#{@user.image_name}", image.read)
+    end
+    if @user.save
+      flash[:notice] = "ユーザ編集が完了しました"
+      redirect_to("/users/index")
+    else
+      render("users/edit", status: :unprocessable_entity)
+    end
+  end
+
+  def login
+    @user=User.new
+  end
+
+end

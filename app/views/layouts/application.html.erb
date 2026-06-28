@@ -33,19 +33,37 @@
 
       <ul class="header-menus">
         <li>
-          <a href="/about">about</a>
+          <%= link_to("about", "/about") %>
         </li>
 
         <li>
-          <a href="/tips/index">Tips</a>
+          <%= link_to("Tips", "/tips/index") %>
         </li>
 
         <li>
-          <a href="/tips/new">post</a>
+          <%= link_to("post", "/tips/new") %>
+        </li>
+
+        <li>
+          <%= link_to("user", "/users/index") %>
+        </li>
+
+        <li>
+          <%= link_to("signup", "/signup") %>
+        </li>
+
+        <li>
+          <%= link_to("login", "/login") %>
         </li>
       </ul>
     </header>
 
+    <% if flash[:notice] %>
+      <div class="flash">
+        <%= flash[:notice] %>
+      </div>
+    <% end %>
+    
     <%= yield %>
   </body>
 </html>
