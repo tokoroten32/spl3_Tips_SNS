@@ -1,3 +1,5 @@
+@import "valiables";
+
 .users-show-container {
 
     display: flex;
@@ -182,7 +184,7 @@
     margin-bottom: 15px;       
 }
 
-.tips-index-item {
+.users-index-item {
     display: flex; 
     align-items: center;  
     gap: 15px;             

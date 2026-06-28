@@ -1,3 +1,5 @@
+@import "valiables";
+
 /*index====================*/
 
 .index-main {
@@ -76,11 +78,6 @@
 
 
 /*new, edit=============================*/
-
-$color-main: #060f4a;
-$color-border: #dcdcdc;
-$color-placeholder: #aaa;
-$radius-main: 6px;
 
 .tips-edit-container {
     display: flex;

@@ -15,6 +15,7 @@ class UsersController < ApplicationController
     @user = User.new(
       name: params[:name], 
       email: params[:email],
+      password: params[:password],
       image_name: "default_user.jpg"
     )
     if @user.save
